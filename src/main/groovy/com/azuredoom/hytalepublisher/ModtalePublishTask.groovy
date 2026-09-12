@@ -23,6 +23,8 @@ abstract class ModtalePublishTask extends AbstractPublishTask {
 		def curl        = curlExe()
 		def gameVersion = resolveGameVersion(cfg.patchline)
 
+		logger.info("[HytalePublisher] Modtale resolved game version: {}", gameVersion)
+
 		def changelogFile = File.createTempFile("hytalepublisher-modtale-changelog-", ".md")
 		changelogFile.text = log
 		changelogFile.deleteOnExit()
@@ -57,6 +59,7 @@ abstract class ModtalePublishTask extends AbstractPublishTask {
 			def entry = dep.optional
 					? "${dep.id}:${dep.version}:optional"
 					: "${dep.id}:${dep.version}"
+			logger.info("[HytalePublisher] Modtale dependency entry: {}", entry)
 			args += ['-F', "modIds=${entry}"]
 		}
 
