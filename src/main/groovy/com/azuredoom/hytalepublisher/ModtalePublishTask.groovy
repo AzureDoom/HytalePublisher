@@ -23,6 +23,10 @@ abstract class ModtalePublishTask extends AbstractPublishTask {
 		def curl        = curlExe()
 		def gameVersion = resolveGameVersion(cfg.patchline)
 
+		def changelogFile = File.createTempFile("hytalepublisher-modtale-changelog-", ".md")
+		changelogFile.text = log
+		changelogFile.deleteOnExit()
+
 		def args = [
 			curl,
 			"-sS",
@@ -40,7 +44,7 @@ abstract class ModtalePublishTask extends AbstractPublishTask {
 			"-F",
 			"gameVersions=${gameVersion}",
 			"-F",
-			"changelog=${log}",
+			"changelog=<${changelogFile.absolutePath}",
 			"-w",
 			"\n%{http_code}",
 		] as List<String>

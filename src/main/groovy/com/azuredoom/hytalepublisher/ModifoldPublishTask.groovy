@@ -28,6 +28,10 @@ abstract class ModifoldPublishTask extends AbstractPublishTask {
 		def log = readChangelog()
 		def curl = curlExe()
 
+		def changelogFile = File.createTempFile("hytalepublisher-modifold-changelog-", ".md")
+		changelogFile.text = log
+		changelogFile.deleteOnExit()
+
 		def gameVersions = resolveModifoldGameVersions(cfg)
 
 		logger.info("[HytalePublisher] Modifold game versions: {}", gameVersions)
@@ -64,7 +68,7 @@ abstract class ModifoldPublishTask extends AbstractPublishTask {
 			"-F",
 			"version_number=${projectVersion.get()}",
 			"-F",
-			"changelog=${log}",
+			"changelog=<${changelogFile.absolutePath}",
 			"-F",
 			"release_channel=${releaseType.get().toLowerCase()}",
 			"-F",
