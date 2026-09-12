@@ -30,6 +30,11 @@ abstract class ModifoldPublishTask extends AbstractPublishTask {
 
 		def gameVersions = resolveModifoldGameVersions(cfg)
 
+		logger.info("[HytalePublisher] Modifold game versions: {}", gameVersions)
+		logger.info("[HytalePublisher] Modifold game_versions JSON: {}", JsonOutput.toJson(gameVersions))
+		logger.info("[HytalePublisher] Modifold loaders: {}", cfg.loaders)
+		logger.info("[HytalePublisher] Modifold loaders JSON: {}", JsonOutput.toJson(cfg.loaders))
+
 		def depsJson = JsonOutput.toJson(cfg.dependencies.collect { dep ->
 			def slug = this.resolveModifoldProjectSlug(curl, key, dep.project)
 
@@ -47,7 +52,7 @@ abstract class ModifoldPublishTask extends AbstractPublishTask {
 
 		def args = [
 			curl,
-			"-f",
+			"--fail-with-body",
 			"-sS",
 			"-X",
 			"POST",
@@ -101,6 +106,9 @@ abstract class ModifoldPublishTask extends AbstractPublishTask {
 		}
 
 		return configured
+				.collect { it?.toString()?.trim() }
+				.findAll { it }
+				.unique()
 	}
 
 	String resolveModifoldProjectSlug(
@@ -126,7 +134,7 @@ abstract class ModifoldPublishTask extends AbstractPublishTask {
 
 		def process = new ProcessBuilder(
 				curl,
-				"-f",
+				"--fail-with-body",
 				"-sS",
 				"-X",
 				"GET",
