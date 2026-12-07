@@ -1,5 +1,5 @@
-v1.1.13
+v1.1.14
 
-- Fixed Modifold and Modtale publishing could fail with obscure errors (e.g. Modifold's "Unexpected field" / Modtale's HTTP error body) when a project's changelog.md contained a semicolon.
-- Added debug logging in Modifold publishing for the resolved game versions, their JSON-serialized form, and the configured/serialized loaders.
-- Added debug logging in Modtale publishing for the resolved game version and each formatted dependency entry.
+- Updated `publishAll` to continue publishing to all enabled platforms even if one or more publishing tasks fail.
+- Preserved Gradle's failure reporting and non-zero exit code when publishing partially fails, ensuring CI/CD pipelines can still detect unsuccessful releases.
+- Updated the README to document partial publishing behavior and failure handling.
