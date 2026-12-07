@@ -77,6 +77,16 @@ Publish to every enabled platform:
 ./gradlew publishAll
 ```
 
+When `publishAll` is requested explicitly (including qualified paths such as `:mod:publishAll`), the plugin enables Gradle's continue-on-failure behavior for the invocation. Independent enabled publishing tasks are attempted even if another upload fails. Gradle still reports a failed build if any task fails. Tasks whose prerequisites fail are skipped, so a failed build does not permit uploading incomplete artifacts.
+
+For abbreviated task names, indirect dependencies on `publishAll`, or configuration-cache reuse, pass `--continue` explicitly:
+
+```bash
+./gradlew publishAll --continue
+```
+
+After a partial release, retry only the failed platforms to avoid duplicate uploads.
+
 Or publish to one platform:
 
 ```bash

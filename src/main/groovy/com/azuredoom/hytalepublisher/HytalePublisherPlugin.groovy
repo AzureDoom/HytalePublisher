@@ -104,9 +104,13 @@ class HytalePublisherPlugin implements Plugin<Project> {
 			if (extension.maven.enabled)        enabledTasks << "publishToMaven"
 
 			if (!enabledTasks.isEmpty()) {
+				def startParameter = project.gradle.startParameter
+				if (startParameter.taskNames.any { it == "publishAll" || it.endsWith(":publishAll") }) {
+					startParameter.continueOnFailure = true
+				}
 				project.tasks.register("publishAll") {
 					group = "publishing"
-					description = "Publishes to all configured platforms."
+					description = "Attempts publishing to all configured platforms, even if one fails."
 					dependsOn enabledTasks
 				}
 			}
